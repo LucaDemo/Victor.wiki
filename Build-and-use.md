@@ -34,13 +34,14 @@ Mobi -i <inputfile.pdb> [options]
 -d|none|Debug output, even more verbose than -v
 -h|none|Shows help
 
-##Example
+##Examples
 ###Example #1
 Mobility estimation with:
 - standard mobi parameters
 - mobility output in mobility.fasta
 - pdb models reordered in file models.pdb
 - all models in the default chain
+
 The command we need is (assuming Mobi binary in current path):
 
 `./Mobi -i 1AB2_input.pdb -o mobility.fasta -p models.pdb`
