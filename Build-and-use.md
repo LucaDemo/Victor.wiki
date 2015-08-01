@@ -19,7 +19,7 @@ Mobi -i <inputfile.pdb> [options]
 - -o <filename>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Output FASTA file for mobility tracks
 - -p <filename>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Output PDB file with reordered models
 - -s <filename>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Output text file with residues mobility scores
-- -c <id>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Select chain id (char value), default is the first chain in PDB input
+- -c <id>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Select chain id (char value), default is the first chain in PDB input
 - -m <models>\tSelect models by their id as in PDB input file (comma separated list), default is all models
 - -t <path>\tSpecifies binary path for TMscore executable, if not specified searches local path
 - --d0 <number>\tSpecifies d0 value for scaled distance, default is 4
