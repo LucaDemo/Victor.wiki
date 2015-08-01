@@ -91,7 +91,15 @@ This is a text output providing detailed mobility informations. Each line repres
 - Scaled Distance deviation
 - Phi angle deviation
 - Psi angle deviation
-- Index of mobility ( \sum_a^b x  )
+- Index of mobility (square root of the sum of the squared distance of the same residue in all model pairs)
+
+## Notes
+Mobi original procedures are not clear to the author of Victor Mobi, so some algorithm are similar but not the same as the originals:
+- The model ordering in PDB file is not the same as in original Mobi, the results are comparable but different.
+- Psi and phi angles mobility are not shown in original Mobi output, probably due to an error, however they are provided in Victor Mobi. So Psi, Phi and "all" tracks are different too (94% match for the "all" track with example models).
+- Mobility index for score results is also not specified in Mobi original work, but the values obtained in Victor Mobi are close to the original Mobi output.
+
+
 
 
 
