@@ -15,6 +15,7 @@ Mobi will estimate residues mobility using the provided (mandatory) pdb file as 
 
 ### Usage
 Mobi -i <inputfile.pdb> [options]
+
 |Option|Value|Description|
 |:-----|:---:|:----------|
 |-i|filename|Input PDB file (mandatory)|
