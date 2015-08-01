@@ -3,11 +3,11 @@ Welcome to the "Victor Mobi" wiki!
 This work is based on Victor and introduces residues mobility estimation for protein models [as specified](http://protein.bio.unipd.it/mobi/help_pages/methods.html) in the original [Mobi](http://protein.bio.unipd.it/mobi/) project.
 Victor is free software, so is Victor Mobi, and is covered by [GNU license](http://www.gnu.org/licenses/gpl-3.0.html).
 
-`Victor is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+``Victor is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
 
 Victor is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
-You should have received a copy of the GNU General Public License along with Victor. If not, see http://www.gnu.org/licenses/.`
+You should have received a copy of the GNU General Public License along with Victor. If not, see http://www.gnu.org/licenses/.``
 
 Wiki contents:
 - [Home](.): this page
