@@ -35,6 +35,16 @@ Mobi -i <inputfile.pdb> [options]
 -h|none|Shows help
 
 ##Example
+###Example #1
+Mobility estimation with:
+- standard mobi parameters
+- mobility output in mobility.fasta
+- pdb models reordered in file models.pdb
+- all models in the default chain
+The command we need is (assuming Mobi binary in current path):
+
+`./Mobi -i 1AB2_input.pdb -o mobility.fasta -p models.pdb`
+###Example #2
 We now run Victor Mobi to get mobility estimation from a test PDB input, we want to:
 - choose default chain (we know that our PDB has only one chain)
 - consider only odd models (PDB contains 20 models, id from 1 to 20, so we want models 1,3,5...,19)
@@ -45,6 +55,8 @@ We now run Victor Mobi to get mobility estimation from a test PDB input, we want
 The command we need is (assuming Mobi binary in current path):
 
 `./Mobi -i 1AB2_input.pdb -o mobility.fasta -s score.txt --psi 10 --phi 10 -m 1,3,5,7,9,11,13,15,17,19`
+
+
 
 
 
