@@ -41,7 +41,8 @@ We now run Victor Mobi to get mobility estimation from a test PDB input, we want
 - change psi and phi angles threshold to 10 degrees, instead of default 20
 - mobility tracks on file mobility.fasta
 - residues mobility "score" on file score.txt
-The command we need is (assuming Mobi binary in current path)
+The command we need is (assuming Mobi binary in current path):
+
 `./Mobi -i 1AB2_input.pdb -o mobility.fasta -s score.txt --psi 10 --phi 10 -m 1,3,5,7,9,11,13,15,17,19`
 
 
