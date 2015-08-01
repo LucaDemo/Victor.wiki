@@ -46,10 +46,10 @@ The command we need is (assuming Mobi binary in current path):
 
 `./Mobi -i 1AB2_input.pdb -o mobility.fasta -p models.pdb`
 ###Example #2
-We now run Victor Mobi to get mobility estimation from a test PDB input, we want to:
-- choose default chain (we know that our PDB has only one chain)
-- consider only odd models (PDB contains 20 models, id from 1 to 20, so we want models 1,3,5...,19)
-- change psi and phi angles threshold to 10 degrees, instead of default 20
+Mobility estimation with:
+- default chain (we know that our PDB has only one chain)
+- only odd models (test PDB contains 20 models, id from 1 to 20, so we want models 1,3,5...,19)
+- psi and phi angles threshold set to 10 degrees, instead of default 20
 - mobility tracks on file mobility.fasta
 - residues mobility "score" on file score.txt
 
