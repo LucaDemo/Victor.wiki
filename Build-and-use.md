@@ -34,7 +34,6 @@ Mobi -i <inputfile.pdb> [options]
 -d|none|Debug output, even more verbose than -v
 -h|none|Shows help
 
-##Examples
 ###Example #1
 Mobility estimation with:
 - standard mobi parameters
@@ -57,6 +56,11 @@ The command we need is (assuming Mobi binary in current path):
 
 `./Mobi -i 1AB2_input.pdb -o mobility.fasta -s score.txt --psi 10 --phi 10 -m 1,3,5,7,9,11,13,15,17,19`
 
+##Results detailed
+With Victor Mobi we can obtain three distinct output types.
+###Mobility Tracks
+Mobility tracks show the mobility estimation according to different model data.
+- Average Scale Distance (track #0): mobility is estimated by calculating the average scaled distance (see [Mobi Methods](http://protein.bio.unipd.it/mobi/help_pages/methods.html) ) 
 
 
 
