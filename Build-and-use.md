@@ -19,7 +19,6 @@ Mobi -i <inputfile.pdb> [options]
 |Option|Value|Description|
 |:-----|:---:|:----------|
 -i|filename|Input PDB file (mandatory)
--i|filename|Input PDB file (mandatory)
 -o|filename|Output FASTA file for mobility tracks
 -p|filename|Output PDB file with reordered models
 -s|filename|Output text file with residues mobility scores
