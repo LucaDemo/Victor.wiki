@@ -18,22 +18,21 @@ Mobi -i <inputfile.pdb> [options]
 
 |Option|Value|Description|
 |:-----|:---:|:----------|
-|-i|filename|Input PDB file (mandatory)|
-
-- -i <filename> Input PDB file (mandatory)
-- -o <filename>&#09;&#09; Output FASTA file for mobility tracks
-- -p <filename>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Output PDB file with reordered models
-- -s <filename>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Output text file with residues mobility scores
-- -c <id>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Select chain id (char value), default is the first chain in PDB input
-- -m <models> &nbsp;&nbsp;&nbsp;&nbsp;Select models by their id as in PDB input file (comma separated list), default is all models
-- -t <path>\tSpecifies binary path for TMscore executable, if not specified searches local path
-- --d0 <number>\tSpecifies d0 value for scaled distance, default is 4
-- --sd <number>\tSpecifies threshold for Average Scaled Distance mobility estimation, default is 0.85
-- --sdd <number>\tSpecifies threshold for Scaled Distance Std Deviation mobility estimation, default is 0.09
-- --psi <number>\tSpecifies threshold for Psi angles Std Deviation mobility estimation, default is 20
-- --phi <number>\tSpecifies threshold for Phi angles Std Deviation mobility estimation, default is 20
-- -v\t\tVerbose output
-- -d\t\tDebug output, even more verbose than -v
-- -h\t\tShows help
+-i|filename|Input PDB file (mandatory)
+-i|filename|Input PDB file (mandatory)
+-o|filename|Output FASTA file for mobility tracks
+-p|filename|Output PDB file with reordered models
+-s|filename|Output text file with residues mobility scores
+-c|char|Select chain id (char value), default is the first chain in PDB input
+-m|comma separated list|Select models by their id as in PDB input file (comma separated list), default is all models
+-t|full path|Specifies binary path for TMscore executable, if not specified searches local path
+--d0|numeric|Specifies d0 value for scaled distance, default is 4
+--sd|numeric|Specifies threshold for Average Scaled Distance mobility estimation, default is 0.85
+--sdd|numeric|Specifies threshold for Scaled Distance Std Deviation mobility estimation, default is 0.09
+--psi|numeric|Specifies threshold for Psi angles Std Deviation mobility estimation, default is 20
+--phi|numeric|Specifies threshold for Phi angles Std Deviation mobility estimation, default is 20
+-v|none|Verbose output
+-d|none|Debug output, even more verbose than -v
+-h|none|Shows help
 
 
