@@ -17,8 +17,7 @@ Mobi will estimate residues mobility using the provided (mandatory) pdb file as 
 Mobi -i <inputfile.pdb> [options]
 
 
-- -i <filename>
-> Input PDB file (mandatory)
+- -i <filename> Input PDB file (mandatory)
 - -o <filename>&#09;&#09; Output FASTA file for mobility tracks
 - -p <filename>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Output PDB file with reordered models
 - -s <filename>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Output text file with residues mobility scores
