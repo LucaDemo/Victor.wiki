@@ -19,9 +19,9 @@ Mobi -i <inputfile.pdb> [options]
 |Option|Value|Description|
 |:-----|:---:|:----------|
 -i|filename|Input PDB file (mandatory)
--o|filename|Output FASTA file for mobility tracks
--p|filename|Output PDB file with reordered models
--s|filename|Output text file with residues mobility scores
+-o|filename|Output FASTA file for mobility tracks (default is output on console)
+-p|filename|Output PDB file with reordered models (default is no output)
+-s|filename|Output text file with residues mobility scores (default is no output)
 -c|char|Select chain id (char value), default is the first chain in PDB input
 -m|comma separated list|Select models by their id as in PDB input file (comma separated list), default is all models
 -t|full path|Specifies binary path for TMscore executable, if not specified searches local path
@@ -59,8 +59,40 @@ The command we need is (assuming Mobi binary in current path):
 ##Results detailed
 With Victor Mobi we can obtain three distinct output types.
 ###Mobility Tracks
-Mobility tracks show the mobility estimation according to different model data.
-- Average Scale Distance (track #0): mobility is estimated by calculating the average scaled distance (see [Mobi Methods](http://protein.bio.unipd.it/mobi/help_pages/methods.html) ) 
+Mobility tracks show the mobility estimation according to different model data (see [Mobi Methods](http://protein.bio.unipd.it/mobi/help_pages/methods.html) ).
+- Average Scale Distance (track #0): mobility is estimated by calculating the average scaled distance between pairs of superimposed (with TMscore) models, all possible model pair are generated during the process. A residue is mobile if the average scaled distance is less than the specified threshold (default is 0.85).
+- Scaled Distance Standard Deviation (track #1): mobility is estimated by calculating the standard deviation between the scaled distance of correspondent residues in different models. As for Average Scaled Distance, all possible model pair are superimposed. A residue is mobile if the deviation value is greater than the threshold (default is 0.09).
+- Phi Angle (track #2): for each residue the standard deviation of phi angles in all the models is calculated. A residue is mobile if this value is greater than the threshold (default is 20).
+- Psi Angle (track #3): for each residue the standard deviation of psi angles in all the models is calculated. A residue is mobile if this value is greater than the threshold (default is 20).
+- Secondary Structure (track #4): for each model, the secondary structure is estimated with DSSP algorithm. If a residue has the same secondary structure in all the models, it is non-mobile, otherwise it is mobile. If a residue has only coil or S (see DSSP) structure, then it is marked as coil.
+- "All" (track #5): starting from the average scale distance track, filters are applied on the base of all other tracks to obtain the final "all" track. This track is the Mobi mobility track.
+
+A file with all the tracks can be saved specifing -o option, otherwise tracks are shown as console output.
+
+### PDB of ordered models
+Victor Mobi can save a PDB file containing all the models ordered from the nearest to the farest from the average. This definition is not clearly explained in Mobi original work, so in Victor Mobi the order is built this way:
+- all possible models pair are formed
+- superimposition is applied to each pair
+- RMSD distance is calculated for each pair
+- For each model, the sum of its RMSD is calculated
+- The models are ordered from the lower to the higher RMSD sum value
+
+In Pdb files:
+- the occupancy column is replaced by the scaled distance deviations for each residue
+- the T-factor is replaced by the average scaled distance (x100)
+
+### Mobility Score
+This is a text output providing detailed mobility informations. Each line represents a residue, and the columns are, in order:
+- the residue number in the chain
+- the chain id
+- residue short name
+- mobile (M) / non-mobile (-) assignment
+- Average scaled distance
+- Scaled Distance deviation
+- Phi angle deviation
+- Psi angle deviation
+- Index of mobility ( \sum_a^b x  )
+
 
 
 
