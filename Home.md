@@ -12,7 +12,7 @@ Victor is free software, so is Victor Mobi, and is covered by [GNU license](http
 
 Wiki contents:
 - [Home](.): this page
-- Build and use: how to build and use Victor Mobi
+- [Build and use](./Build-and-use): how to build and use Victor Mobi
 - Mobi Victor library: description of classes and library usage
 
 
