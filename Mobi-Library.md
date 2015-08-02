@@ -92,6 +92,7 @@ You can provide your own classes and algorithm, in this case you need a Proxy ob
 This class provides general utility function such as:
 - formatted file output (score, pdb and tracks output)
 - sorting functions
+
 For usage examples, just have a look at [Mobi main function](https://github.com/LucaDemo/Victor/blob/master/Mobi/APPS/Mobi.cc).
 ***
 <p align="center">
