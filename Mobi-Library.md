@@ -86,7 +86,7 @@ for (unsigned int i = 0; i < psiDevs.size(); i++)
 ### TMScoreBinder
 TMScoreBinder is a "binding" class that provides TMscore superimposition functionality.
 Victor Mobi allows the user to use an external TMscore binary, it is however required that the binary usage and output is compliant to [official TMscore](http://zhanglab.ccmb.med.umich.edu/TM-score/) program.
-You can provide your own classes and algorithm, in this case you need a Proxy object that extends TMScoreBinder class overriding all the virtual methods inside (keeping exactly the same method signature). Description of what each method is expected to do are provided in class documentation.
+You can provide your own classes and algorithm, in this case you need a Proxy object that extends TMScoreBinder class overriding all the virtual methods inside (keeping exactly the same method signature). Description of what each method is expected to do is provided in class documentation.
 
 ### MobiUtils
 This class provides general utility function such as:
