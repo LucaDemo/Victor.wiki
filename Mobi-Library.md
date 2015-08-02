@@ -17,7 +17,7 @@ models.push_back(4);
 models.push_back(8);
 prot->load(pl,models); //will load models with ID 1, 4 and 8
 ```
-After the models have been loaded, you can access to them by using the getModel method of ProteinModel. As for Protein class, models are instances of Spacer class. There is no direct relation between model ID in Pdb input file and model index into the MobiProtein object, however the conversion data are tracked by MobiProtein.
+After the models have been loaded, you can access to them by using the getModel method of ProteinModel. As for Protein class, models are instances of Spacer class. Original model ID (as in pdb file) is not the same in the protein object. However the relations are tracked by MobiProtein.
 ```C++
 vector<unsigned int> models = vector<unsigned int>();
 models.push_back(1);
@@ -27,7 +27,7 @@ prot->load(pl,models); //will load models with ID 1, 4 and 8
 Spacer* m;
 m = prot.getModel(1);  //will retrieve model of index 1 in the protein, that is model 4 in Pdb
 m = prot.getModel(4);  //error, index 4 is out of bound
-m = prot.getModelByPdbID(8); //will retrieve model of index 3 in the protein, that is model 8 in Pdb
+m = prot.getModelByPdbID(8); //will retrieve model with ID 8 in Pdb input, that is model with index 2
 ```
 ### VectorCollection
 VectorCollection is a structure used to easily manage large number of numeric vectors. All vectors inside the collection must have the same size (sizes are checked and runtime error are raised).
