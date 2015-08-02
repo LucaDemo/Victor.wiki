@@ -33,7 +33,7 @@ m = prot.getModelByPdbID(8); //will retrieve model of index 3 in the protein, th
 VectorCollection is a structure used to easily manage large number of numeric vectors. All vectors inside the collection must have the same size (sizes are checked and runtime error are raised).
 The most important functions provided by this class are per-index mean,standard deviation and a mobility index.
 Internally each vector is represented by an id, directly settable or automatically assigned given two other IDs. This is useful since we often memorize distance vectors between model pair and then we want to get all the vectors related to a given model.
-```
+```C++
 VectorCollection<V> collection;
 //v1, v2, v3 are vector<V> of same size; m1, m2, m3 are model ids (int)
 collection.addValue(m1, m2, v1); //v1 id is assigned using m1 and m2 values
@@ -82,7 +82,17 @@ for (unsigned int i = 0; i < psiDevs.size(); i++)
    psiTrack.push_back(psiDevs > 20 ? 1 : 0);
 ```
 
+## Utilities and others
+### TMScoreBinder
+TMScoreBinder is a "binding" class that provides TMscore superimposition functionality.
+Victor Mobi allows the user to use an external TMscore binary, it is however required that the binary usage and output is compliant to [official TMscore](http://zhanglab.ccmb.med.umich.edu/TM-score/) program.
+You can provide your own classes and algorithm, in this case you need a Proxy object that extends TMScoreBinder class overriding all the virtual methods inside (keeping exactly the same method signature). Description of what each method is expected to do are provided in class documentation.
 
+### MobiUtils
+This class provides general utility function such as:
+- formatted file output (score, pdb and tracks output)
+- sorting functions
+For usage examples, just have a look at [Mobi main function](https://github.com/LucaDemo/Victor/blob/master/Mobi/APPS/Mobi.cc).
 ***
 <p align="center">
 <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png" /></a><br /><span xmlns:dct="http://purl.org/dc/terms/" property="dct:title">Victor Mobi Wiki</a> by <a xmlns:cc="http://creativecommons.org/ns#" property="cc:attributionName" href="http://protein.bio.unipd.it/victor/index.php/Main_Page">Victor</a> is licensed under a<br><a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
