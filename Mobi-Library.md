@@ -1,4 +1,74 @@
-## Protein and models representation
+## Structures
+### Proteins and models
+In Victor Mobi proteins are represented by MobiProtein class. MobiProtein publicly extends Victor Protein class adding new functionalities to easier model loading and interaction with other Victor Mobi classes.
+As for Protein class, a MobiProtein can be loaded from a pdb file:
+```C++
+PdbLoader pl(inFile);
+MobiProtein* prot = new MobiProtein();
+pl.setChain(chainID);
+prot->load(pl);
+```
+These instruction will load all the models related to the selected chain in the input Pdb file with a single load call.
+With MobiProtein you can decide to load a subset of all the models, you can specify which models to load by passing a unsigned int vector to load function:
+```C++
+vector<unsigned int> models = vector<unsigned int>();
+models.push_back(1);
+models.push_back(4);
+models.push_back(8);
+prot->load(pl,models); //will load models with ID 1, 4 and 8
+```
+After the models have been loaded, you can access to them by using the getModel method of ProteinModel. As for Protein class, models are instances of Spacer class. There is no direct relation between model ID in Pdb input file and model index into the MobiProtein object, however the conversion data are tracked by MobiProtein.
+```C++
+vector<unsigned int> models = vector<unsigned int>();
+models.push_back(1);
+models.push_back(4);
+models.push_back(8);
+prot->load(pl,models); //will load models with ID 1, 4 and 8
+Spacer* m;
+m = prot.getModel(1);  //will retrieve model of index 1 in the protein, that is model 4 in Pdb
+m = prot.getModel(4);  //error, index 4 is out of bound
+m = prot.getModelByPdbID(8); //will retrieve model of index 3 in the protein, that is model 8 in Pdb
+```
+### VectorCollection
+VectorCollection is a structure used to easily manage large number of numeric vectors. All vectors inside the collection must have the same size (sizes are checked and runtime error are raised).
+The most important functions provided by this class are per-index mean,standard deviation and a mobility index.
+Internally each vector is represented by an id, directly settable or automatically assigned given two other IDs. This is useful since we often memorize distance vectors between model pair and then we want to get all the vectors related to a given model.
+### MobiMethods
+MobiMethods is the core class of Victor Mobi. When instantied it containts Mobi parameters; you can then run Mobi calculation on a MobiProtein object so that MobiMethods object populates with tracks, distances, scaled distances and angles VectorCollections. The main Mobi functions are defined in this class.
+```C++ 
+PdbLoader pl(inFile);
+MobiProtein* prot = new MobiProtein();
+pl.setChain(chainID);
+prot->load(pl);
+// TMscore: here we use an external binary
+TMScoreBin* tm = new TMScoreBin(tmbin,".");
+//create MobiMethods object with specified parameters
+MobiMethods mobility(d0, CA, sd_th, sdsd_th, psi_th, phi_th);
+//mobility object contains only Mobi parameters, no tracks or other data
+mobility.isDone();  //return value "false" cause mobility has not been performed
+//mobility calculation ("all" track is returned) and MobiMethods object is populated
+vector<int> mobilityTrack = mobility.mobiMobility(prot,tm);
+mobility.isDone();  //now it returns "true"
+//we want all the scaled distances
+VectorCollection<double> scDist = mobility.getScaledDistances();
+//we could now calculate the average scaled distance values and compare to threshold building track#0...
+vector<double> scDistVals = scDist.mean();
+//...but we already have that track. Just get it:
+vector<int> track0 = mobility.getSDMeanMobility();
+```
+
+MobiMethods provides (as static) all the functions used in the mobility calculation (like functions to populate VectorCollections of distances or angles).
+We want only the Psi angles track (is a fast operation), but not the others that would require much more time (cause of models pairing and superimpositions):
+```
+VectorCollection<double> psiAngles;
+MobiMethods::psis(prot,psiAngles);
+//get psi angles standard deviation per residue
+vector<double> psiDevs = psiAngles.stdDev();
+//psi angles track with threshold 20°
+vector<int> psiTrack;
+for (unsigned int i = 0; i < psiDevs.size(); i++)
+   psiTrack.push_back(psiDevs > 20 ? 1 : 0);
+```
 
 
 ***
