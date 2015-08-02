@@ -34,7 +34,7 @@ VectorCollection is a structure used to easily manage large number of numeric ve
 The most important functions provided by this class are per-index mean,standard deviation and a mobility index.
 Internally each vector is represented by an id, directly settable or automatically assigned given two other IDs. This is useful since we often memorize distance vectors between model pair and then we want to get all the vectors related to a given model.
 ### MobiMethods
-MobiMethods is the core class of Victor Mobi. When instantied it containts Mobi parameters; you can then run Mobi calculation on a MobiProtein object so that MobiMethods object populates with tracks, distances, scaled distances and angles VectorCollections. The main Mobi functions are defined in this class.
+MobiMethods is the core class of Victor Mobi. When instantiated it containts Mobi parameters; you can then run Mobi calculation on a MobiProtein object so that MobiMethods object populates with tracks, distances, scaled distances and angles VectorCollections. The main Mobi functions are defined in this class.
 ```C++ 
 PdbLoader pl(inFile);
 MobiProtein* prot = new MobiProtein();
