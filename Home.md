@@ -9,6 +9,8 @@ Victor is free software, so is Victor Mobi, and is covered by [GNU license](http
 
 > You should have received a copy of the GNU General Public License along with Victor. If not, see http://www.gnu.org/licenses/.
 
+The content of this wiki is covered by CC BY-SA license.
+
 
 Wiki contents:
 - [Home](.): this page
@@ -16,6 +18,7 @@ Wiki contents:
 - Mobi Victor library: description of classes and library usage
 
 
+<a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"><img alt="Licenza Creative Commons" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png" /></a><br /><span xmlns:dct="http://purl.org/dc/terms/" href="http://purl.org/dc/dcmitype/Text" property="dct:title" rel="dct:type">Victor Mobi Wiki</span> è distribuito con Licenza <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribuzione - Condividi allo stesso modo 4.0 Internazionale</a>.
 
 
 
