@@ -15,7 +15,7 @@ The content of this wiki is covered by CC BY-SA license.
 Wiki contents:
 - [Home](.): this page
 - [Build and use](./Build-and-use): how to build and use Victor Mobi
-- Mobi Victor library: description of classes and library usage
+- [Mobi Victor library](./Mobi-Library): description of classes and library usage
 
 
 ***
