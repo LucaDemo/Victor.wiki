@@ -1,6 +1,6 @@
 ## Structures
 ### Proteins and models
-In Victor Mobi proteins are represented by MobiProtein class. MobiProtein publicly extends Victor Protein class adding new functionalities to easier model loading and interaction with other Victor Mobi classes.
+In Victor Mobi proteins are represented by MobiProtein class. MobiProtein publicly extends Victor Protein class adding new functionalities for an easier model loading and interaction with other Victor Mobi classes.
 As for Protein class, a MobiProtein can be loaded from a pdb file:
 ```C++
 PdbLoader pl(inFile);
