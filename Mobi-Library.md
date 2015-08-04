@@ -8,7 +8,7 @@ MobiProtein* prot = new MobiProtein();
 pl.setChain(chainID);
 prot->load(pl);
 ```
-These instruction will load all the models related to the selected chain in the input Pdb file with a single load call.
+These instructions will load all the models related to the selected chain in the input Pdb file with a single load call.
 With MobiProtein you can decide to load a subset of all the models, you can specify which models to load by passing a unsigned int vector to load function:
 ```C++
 vector<unsigned int> models = vector<unsigned int>();
@@ -17,7 +17,7 @@ models.push_back(4);
 models.push_back(8);
 prot->load(pl,models); //will load models with ID 1, 4 and 8
 ```
-After the models have been loaded, you can access to them by using the getModel method of ProteinModel. As for Protein class, models are instances of Spacer class. Original model ID (as in pdb file) is not the same in the protein object. However the relations are tracked by MobiProtein.
+After the models have been loaded, you can access to them by using the getModel method of MobiProtein. As for Protein class, models are instances of Spacer class. Original model ID (as in pdb file) is not the same in the protein object. However the relations are tracked by MobiProtein.
 ```C++
 vector<unsigned int> models = vector<unsigned int>();
 models.push_back(1);
@@ -26,13 +26,13 @@ models.push_back(8);
 prot->load(pl,models); //will load models with ID 1, 4 and 8
 Spacer* m;
 m = prot.getModel(1);  //will retrieve model of index 1 in the protein, that is model 4 in Pdb
-m = prot.getModel(4);  //error, index 4 is out of bound
+m = prot.getModel(4);  //error, index 4 is out of bound, we have 3 models
 m = prot.getModelByPdbID(8); //will retrieve model with ID 8 in Pdb input, that is model with index 2
 ```
 ### VectorCollection
 VectorCollection is a structure used to easily manage large number of numeric vectors. All vectors inside the collection must have the same size (sizes are checked and runtime error are raised).
 The most important functions provided by this class are per-index mean,standard deviation and a mobility index.
-Internally each vector is represented by an id, directly settable or automatically assigned given two other IDs. This is useful since we often memorize distance vectors between model pair and then we want to get all the vectors related to a given model.
+Internally each vector is identified by an integer id, directly assignable or automatically assigned given two other integer IDs in such a way that an ordered pair of IDs produce one and only one ID. This is useful since we often memorize distance vectors between model pairs and then we want to get all the vectors related to a given model.
 ```C++
 VectorCollection<V> collection;
 //v1, v2, v3 are vector<V> of same size; m1, m2, m3 are model ids (int)
