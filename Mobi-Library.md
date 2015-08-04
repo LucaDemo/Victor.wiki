@@ -70,7 +70,8 @@ vector<int> track0 = mobility.getSDMeanMobility();
 ```
 
 MobiMethods provides (as static) all the functions used in the mobility calculation (like functions to populate VectorCollections of distances or angles).
-We want only the Psi angles track (is a fast operation), but not the others that would require much more time (cause of models pairing and superimpositions):
+
+Example: we want only the Psi angles track (is a fast operation), but not the others that would require much more time (cause of models pairing and superimpositions):
 ```
 VectorCollection<double> psiAngles;
 MobiMethods::psis(prot,psiAngles);
