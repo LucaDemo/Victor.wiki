@@ -77,7 +77,7 @@ Victor Mobi can save a PDB file containing all the models ordered from the neare
 - For each model, the sum of its RMSD is calculated
 - The models are ordered from the lower to the higher RMSD sum value
 
-In Pdb files:
+In Pdb output:
 - the occupancy column is replaced by the scaled distance deviations for each residue
 - the T-factor is replaced by the average scaled distance (x100)
 
