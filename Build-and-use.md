@@ -24,7 +24,7 @@ Mobi -i <inputfile.pdb> [options]
 -s|filename|Output text file with residues mobility scores (default is no output)
 -c|char|Select chain id (char value), default is the first chain in PDB input
 -m|comma separated list|Select models by their id as in PDB input file (comma separated list), default is all models
--t|full path|Specifies binary path for TMscore executable, if not specified searches local path
+-t|full path|Specifies full path to TMscore binary, if not specified searches local path
 --d0|numeric|Specifies d0 value for scaled distance, default is 4
 --sd|numeric|Specifies threshold for Average Scaled Distance mobility estimation, default is 0.85
 --sdd|numeric|Specifies threshold for Scaled Distance Std Deviation mobility estimation, default is 0.09
